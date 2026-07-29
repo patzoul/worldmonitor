@@ -3,7 +3,7 @@ import { getRpcBaseUrl } from '@/services/rpc-client';
 import { getHydratedData } from '@/services/bootstrap';
 
 import type { GetEnergyCrisisPoliciesResponse, EnergyCrisisPolicy } from '@/generated/client/worldmonitor/economic/v1/service_client';
-import { escapeHtml, unsafeRawHtml } from '@/utils/sanitize';
+import { escapeHtml, sanitizeUrl, unsafeRawHtml } from '@/utils/sanitize';
 import { EconomicServiceClient } from '@/services/generated-rpc-clients';
 
 type PolicyData = GetEnergyCrisisPoliciesResponse;
@@ -175,7 +175,7 @@ export class EnergyCrisisPanel extends Panel {
         <div class="ecp-policy-list">${policyRows}</div>
         <div class="ecp-footer">
           <span>${escapeHtml(footer)}</span>
-          <a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer" class="ecp-source-link">IEA Tracker ↗</a>
+          <a href="${escapeHtml(sanitizeUrl(sourceUrl))}" target="_blank" rel="noopener noreferrer" class="ecp-source-link">IEA Tracker ↗</a>
         </div>
       </div>
     `, 'legacy Panel.setContent() migration'));

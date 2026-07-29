@@ -1,4 +1,5 @@
 // @ts-expect-error — JS module, no declaration file
+import { resolveMetadataOrigin } from '../_agent-metadata';
 import { getPublicCorsHeaders } from '../_cors.js';
 import {
   applyAnonDiscoveryLimit,
@@ -499,8 +500,9 @@ async function mcpHandlerInner(
   }
 
   // Host-derived resource_metadata pointer matches api/oauth-protected-resource.ts.
-  const requestHost = req.headers.get('host') ?? new URL(req.url).host;
-  const resourceMetadataUrl = `https://${requestHost}/.well-known/oauth-protected-resource`;
+  // resolveMetadataOrigin validates Host against the worldmonitor.app allowlist
+  // so a spoofed Host can't steer this into an attacker-controlled origin.
+  const resourceMetadataUrl = `${resolveMetadataOrigin(req)}/.well-known/oauth-protected-resource`;
 
   if (req.method === 'HEAD') {
     // HEAD is GET without a response body. Preserve transport-shaped GET

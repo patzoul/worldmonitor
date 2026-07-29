@@ -1,5 +1,5 @@
 import { Panel } from './Panel';
-import { escapeHtml, unsafeRawHtml } from '@/utils/sanitize';
+import { escapeHtml, sanitizeUrl, unsafeRawHtml } from '@/utils/sanitize';
 import { t } from '@/services/i18n';
 import type { SecurityAdvisory } from '@/services/security-advisories';
 
@@ -166,7 +166,7 @@ export class SecurityAdvisoriesPanel extends Panel {
             <span class="sa-source">${flag} ${escapeHtml(a.source)}</span>
           </div>
           <div class="sa-body">
-            <a href="${escapeHtml(a.link)}" target="_blank" rel="noopener" class="sa-title">${escapeHtml(a.title)}</a>
+            <a href="${escapeHtml(sanitizeUrl(a.link))}" target="_blank" rel="noopener" class="sa-title">${escapeHtml(a.title)}</a>
             <span class="sa-time">${this.formatTime(a.pubDate)}</span>
           </div>
         </div>`;
