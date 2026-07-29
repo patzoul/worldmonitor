@@ -1,6 +1,6 @@
 import { Panel } from './Panel';
 import { t } from '@/services/i18n';
-import { escapeHtml, unsafeRawHtml } from '@/utils/sanitize';
+import { escapeHtml, sanitizeUrl, unsafeRawHtml } from '@/utils/sanitize';
 import { fetchHormuzTracker } from '@/services/hormuz-tracker';
 import type { HormuzTrackerData, HormuzChart, HormuzSeries } from '@/services/hormuz-tracker';
 
@@ -130,7 +130,7 @@ export class HormuzPanel extends Panel {
         </div>
         <div>${charts}</div>
         <div style="margin-top:4px;font-size:9px;color:var(--text-dim)">
-          ${escapeHtml(t('components.hormuzTracker.sourcePrefix'))} <a href="${escapeHtml(d.attribution.url)}" target="_blank" rel="noopener" style="color:var(--text-dim);text-decoration:underline">${escapeHtml(d.attribution.source)}</a>
+          ${escapeHtml(t('components.hormuzTracker.sourcePrefix'))} <a href="${escapeHtml(sanitizeUrl(d.attribution.url))}" target="_blank" rel="noopener" style="color:var(--text-dim);text-decoration:underline">${escapeHtml(d.attribution.source)}</a>
         </div>
       </div>`;
 
